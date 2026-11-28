@@ -1,0 +1,53 @@
+Four-mark disjoint Golomb rulers — endpoint proof
+Verified on 2026-11-28
+Repository: google-deepmind/formal-conjectures, PR #8136
+PR head: 52cf085f713a43e1cb7c7762758b23a751d1877b
+Lean: 4.33.1
+Mathlib revision: 0df444a360eaa60ab8c11dca51a86af692955474
+Problem source SHA-256: b391e4c027099bce5a993260b0618ea129843635a1a8d7908b56ebca09d23369
+
+Reproduction (checkout is the PR head above):
+  python3 verify.py /path/to/formal-conjectures --jobs 3
+
+Clean build: 101 local modules rebuilt with warnings treated as errors.
+The endpoint dependency closure excludes the original nine-point extension and
+twelve-point overlap-table modules. The eight-point classification and the
+generic induction/sharpness lemmas are shared.
+
+EightPatterns.exceptional_iff_template (x : Fin 8 → ℕ) (hx : ∀ (i j : Fin 8), i < j → x i < x j) :
+  ¬FourMarks.Witness x 2 ↔ ∃ w ∈ EightPatterns.templates, ∀ (i : Fin 8), (x i - x 0) * w 1 = (x 1 - x 0) * w i
+FourMarkEndpoint.real_endpoint_bound {A : Finset ℝ} {lo hi : ℝ} (hcard : A.card ≤ 12) (hlt : lo < hi)
+  (F : Finset (Finset ℝ)) (hF : ∀ B ∈ F, B ⊆ A ∧ FourMarkEndpoint.RealizesBetween B lo hi) : F.card ≤ 5
+FourMarkProof.endpoint_bound {A : Finset ℕ} {u v : ℕ} (hcard : A.card ≤ 12) (huv : u < v)
+  (hbounds : ∀ a ∈ A, u ≤ a ∧ a ≤ v) (F : Finset (Finset ℕ))
+  (hF : ∀ B ∈ F, B ⊆ A ∧ B.card = 8 ∧ u ∈ B ∧ v ∈ B ∧ ¬Arxiv.«1405.4535».HasDGRIn 2 4 B) : F.card ≤ 5
+FourMarkProof.endpoint_seven (A : Finset ℕ) (hA : A.card = 7) : Arxiv.«1405.4535».HasDGRIn 1 4 A
+FourMarkProof.EndpointPacking.six_rulers {I : Finset ℕ} (hI : I.card = 10) :
+  6 ≤ {q ∈ Finset.powersetCard 4 I | IsSidon ↑q}.card
+FourMarkProof.EndpointPacking.pack_nine (A : Finset ℕ) (hA : A.card = 9) : Arxiv.«1405.4535».HasDGRIn 2 4 A
+FourMarkProof.EndpointPacking.pack_twelve (A : Finset ℕ) (hA : A.card = 12) : Arxiv.«1405.4535».HasDGRIn 3 4 A
+FourMarkProof.EndpointPacking.four_marks_sharp (I : ℕ) (hI : 0 < I) :
+  have N := if I = 1 then 7 else if I = 2 then 9 else 4 * I;
+  Arxiv.«1405.4535».IsLeastDGRScope I 4 N ∧ ∀ (A : Finset ℕ), A.card = N → Arxiv.«1405.4535».HasDGRIn I 4 A
+FourMarkProof.EndpointPacking.disjoint_golomb_rulers_four (I : ℕ) :
+  0 < I →
+    ∃ N,
+      Arxiv.«1405.4535».IsLeastDGRScope I 4 N ∧
+        ∀ (A : Finset ℕ), (∀ a ∈ A, 0 < a) → A.card = N → Arxiv.«1405.4535».HasDGRIn I 4 A
+'EightPatterns.exceptional_iff_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarkEndpoint.real_endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarkProof.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarkProof.endpoint_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarkProof.EndpointPacking.six_rulers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarkProof.EndpointPacking.pack_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarkProof.EndpointPacking.pack_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarkProof.EndpointPacking.four_marks_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarkProof.EndpointPacking.disjoint_golomb_rulers_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Kernel replay passed: EightCharacterization
+Kernel replay passed: EndpointBound
+Kernel replay passed: EndpointReal
+Kernel replay passed: EndpointSubsets
+Kernel replay passed: EndpointSeven
+Kernel replay passed: FourMarksInduction
+Kernel replay passed: EndpointPacking
