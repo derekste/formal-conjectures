@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Sharp thresholds for disjoint four-mark Golomb rulers
+  description: >-
+    A four-mark Golomb ruler is a set of four numbers whose six positive pairwise
+    differences are distinct. For each positive number I of rulers, the least N
+    for which the interval from 1 to N contains I pairwise disjoint four-mark
+    rulers is 7 for I = 1, 9 for I = 2, and 4I for I ≥ 3. Every set of N
+    distinct natural numbers also contains such a family. This proves the
+    four-mark case of the disjoint Golomb ruler conjecture for every I.
+  authors: [Derek Steinkamp]
+  responsible_maintainers: [Derek Steinkamp]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: ["05B10", "11B75"]
+sources:
+  - title: Four-mark disjoint Golomb rulers
+    authors: [Derek Steinkamp]
+    id: https://github.com/derekste/formal-conjectures/blob/b04f428c445529dc9c7600d5d487358bd8903c87/proofs/four-mark-golomb-rulers/FOUR_MARK_RESULT.md
+    type: paper
+    location: Theorem 1 and section 1
+    relationship: formalizes
+    note: The compared theorem proves the natural-number instance of the manuscript's real-host result.
+  - title: On Disjoint Golomb Rulers
+    authors: [Baoxin Xiu, Changjun Fan, Meilian Liang]
+    id: https://arxiv.org/abs/1405.4535
+    type: paper
+    location: Conjecture 1 and section II.C
+    relationship: background
+    note: Poses the arbitrary-host conjecture and states the recurrence for the universal threshold.
+  - title: Some constructive results on Disjoint Golomb Rulers
+    authors: [Xiaodong Xu, Baoxin Xiu, Changjun Fan, Meilian Liang]
+    id: https://arxiv.org/abs/2409.14409
+    type: paper
+    location: Conjecture 1 and Theorem 1
+    relationship: background
+    note: Proves the removal recurrence used after the sharp twelve-point base case. This development proves the induction step in Lean.
+  - title: Bounds and constructions of disjoint sets of distinct difference sets
+    authors: [Torleiv Kløve]
+    id: https://doi.org/10.1109/18.50389
+    type: paper
+    relationship: background
+    note: Earlier bounds and constructions for interval hosts.
+  - title: Some new disjoint Golomb rulers
+    authors: [James B. Shearer]
+    id: https://research.ibm.com/publications/some-new-disjoint-golomb-rulers
+    type: paper
+    relationship: background
+    note: Extends the interval tables.
+  - title: Update on Sidon-Ramsey numbers
+    authors: [Manuel A. Espinosa-García, Daniel Pellicer]
+    id: https://arxiv.org/abs/2309.08553
+    type: paper
+    location: Table 2
+    relationship: background
+    note: The value SR(2) = 8 gives the eight-consecutive-mark obstruction.
+  - title: "Erdős Problem #1088: Subsets with distinct distances — working report"
+    id: https://erdosproblemaday.com/report/1088
+    type: other
+    location: Section 2
+    relationship: background
+    note: Earlier computer-assisted proof of the seven-point result for arbitrary real marks.
+  - title: Sidon–Ramsey computation on eight-subsets of the twelve-point interval
+    id: https://github.com/helgithorskarp/math_results/blob/1042bc855e63bb8eaab9f10c5ed3469e34981779/sidon_ramsey_8/p84_exclusion/reproduce.py
+    type: other
+    relationship: background
+    note: Tests all 495 eight-element subsets of the integers from 0 through 11.
+  - title: Degrees giving independent edges in a hypergraph
+    authors: [D. E. Daykin, Roland Häggkvist]
+    id: https://doi.org/10.1017/S0004972700006924
+    type: paper
+    location: Theorem 1
+    relationship: background
+    note: Section 4 of the four-mark manuscript derives the arbitrary-host result for I ≥ 20 from this matching theorem.
+related_formalizations:
+  - id: https://github.com/derekste/formal-conjectures/tree/b04f428c445529dc9c7600d5d487358bd8903c87/proofs/four-mark-golomb-rulers/lean
+    relationship: adapts
+    note: Standalone port of the earlier Lean proof. Its final sharp result is FourMarkProof.EndpointPacking.four_marks_sharp.
+  - id: https://github.com/derekste/formal-conjectures/blob/52cf085f713a43e1cb7c7762758b23a751d1877b/FormalConjectures/Arxiv/1405.4535/DisjointGolombRulers.lean
+    relationship: builds-on
+    note: Formal Conjectures PR 8136 states the general problem. The compared theorem specializes its ruler size to four and gives the exact threshold.
+status:
+  scope: One compared theorem for natural-number marks, four marks per ruler, and every positive number of rulers.
+  main_results:
+    - declaration: four_mark_golomb_rulers_sharp
+      file: Solution.lean
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.x Sol, GPT-6.x Astra]
+      framework: Codex
+      tool_setup: >-
+        AI-assisted mathematical argument development, finite-case computation,
+        Lean proof development, and preparation of the standalone Comparator project.
+  notes: Derek Steinkamp maintains the proof and publicly disclosed the use of AI in the argument and its formalization.
+fidelity:
+  divergences: >-
+    The manuscript treats arbitrary real marks. The compared statement quantifies over finite
+    sets of natural numbers, including zero, and hence includes the conjecture's positive
+    integer hosts. The ruler size is fixed at four. The Lean proof uses finite linear-arithmetic
+    certificates for the eight-point classification. The manuscript gives a residue-class argument.
+review:
+  status: agent-reviewed
+  notes: >-
+    The statement and its scope were compared with the source manuscript and the original Lean
+    declaration during preparation of this port. The original proof bundle records its kernel
+    replay and axiom audit on Lean 4.33.1. No independent human peer review is recorded.
